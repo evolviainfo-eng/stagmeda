@@ -185,15 +185,21 @@ h2{font-size:clamp(2.2rem,4.6vw,3.9rem);letter-spacing:-.025em;font-weight:380}
 .works__head h2{margin-right:auto}
 .works__hint{display:none;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .works__grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(180px,22vw);gap:14px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(172px,16.4vw,244px);gap:12px;
   padding-right:var(--gut);
 }
 .works__item{position:relative;overflow:clip;border-radius:var(--r);margin:0}
 .works__item img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.03);transition:transform .8s var(--ease)}
-.works__item:hover img{transform:scale(1.035)}
-.works__item--feature{grid-column:span 2;grid-row:span 2}
-.works__item--tall{grid-row:span 2}
-.works__item--wide{grid-column:span 2}
+.works__item:hover img{transform:scale(1.04)}
+/* eksplicitinis, gapless editorial tiling: 2x2 herojus + singles + plati juosta apačioje */
+.works__item:nth-child(1){grid-area:1/1/3/3}
+.works__item:nth-child(2){grid-area:1/3/2/4}
+.works__item:nth-child(3){grid-area:1/4/2/5}
+.works__item:nth-child(4){grid-area:2/3/3/4}
+.works__item:nth-child(5){grid-area:2/4/3/5}
+.works__item:nth-child(6){grid-area:3/1/4/2}
+.works__item:nth-child(7){grid-area:3/2/4/3}
+.works__item:nth-child(8){grid-area:3/3/4/5}
 .works__item figcaption{
   position:absolute;left:0;bottom:0;right:0;padding:2rem .85rem .7rem;
   font-size:.64rem;letter-spacing:.12em;color:#EEF1F3;
@@ -215,8 +221,6 @@ h2{font-size:clamp(2.2rem,4.6vw,3.9rem);letter-spacing:-.025em;font-weight:380}
   .works__item figcaption{font-size:.6rem}
   .works__counter{display:flex;gap:.3rem}
 }
-
-.works__item--tall img{object-position:50% 72%}
 
 /* ---------- Index ---------- */
 .index{padding:var(--pad) var(--gut);max-width:calc(1180px + 2*var(--gut));margin:0 auto}
